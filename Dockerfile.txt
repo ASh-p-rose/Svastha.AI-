@@ -1,0 +1,20 @@
+# Use a lightweight enterprise Node engine
+FROM node:18-alpine
+
+# Create app directory in the Google Cloud container
+WORKDIR /usr/src/app
+
+# Copy the server configuration files first
+COPY package*.json ./
+
+# Install only the production dependencies (Express web server)
+RUN npm install --only=production
+
+# Bundle app source (Server and your Svastha Public app)
+COPY . .
+
+# Cloud Run sets the port dynamically, we just document 8080 as standard
+EXPOSE 8080
+
+# The command to boot your application online
+CMD [ "npm", "start" ]

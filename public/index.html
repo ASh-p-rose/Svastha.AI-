@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Svastha.AI स्वस्थ</title>
+    <script src='https://cdn.tailwindcss.com'></script>
+    <script crossorigin src='https://unpkg.com/react@18/umd/react.production.min.js'></script>
+    <script crossorigin src='https://unpkg.com/react-dom@18/umd/react-dom.production.min.js'></script>
+    <script crossorigin src='https://unpkg.com/@babel/standalone/babel.min.js'></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+      body { background-color: #F0F2F5; font-family: 'Roboto', sans-serif; -webkit-tap-highlight-color: transparent; }
+      ::-webkit-scrollbar { display: none; }
+      .samsung-card { background-color: #FFFFFF; border-radius: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+      .ring-container { transform: rotate(-90deg); }
+      .safe-bottom { padding-bottom: 80px; }
+      .animate-fade { animation: fadeIn 0.4s ease-out forwards; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div id='root'></div>
+    <script type='text/babel'>
+        const { useState } = React;
+
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('home');
+            const [environment, setEnvironment] = useState('');
+            const [feeling, setFeeling] = useState('');
+            const [analysis, setAnalysis] = useState(null);
+            
+            const handleMeasure = (e) => {
+                e.preventDefault();
+                if(!environment || !feeling) return alert('Select missing TCM contexts.');
+
+                let config = {};
+
+                if (feeling === 'yang' || environment === 'heat') {
+                    config = { title: 'Pitta / Liver Fire (पित्त)', description: 'System registers high thermal volatility. Immediate Yin cooling required.', color: 'text-[#FF7D54]', bgBadge: 'bg-[#FF7D54]', score: 88, foods: [ { name: 'Watermelon & Lotus Salad', type: 'Hydration Protocol', cals: '85 kcal' }, { name: 'Chrysanthemum Cold Brew', type: 'Liver Fire Detox', cals: '5 kcal' } ], tags: ['Cooling Required', 'High Heat'] };
+                }
+                else if (feeling === 'damp' || environment === 'wet') {
+                    config = { title: 'Kapha / Dampness (कफ)', description: 'Sluggish energy and Qi dampness isolated. Utilize astringent stimulation.', color: 'text-[#28E0B3]', bgBadge: 'bg-[#28E0B3]', score: 64, foods: [ { name: 'Ginger Mung Soup (Moong Dal)', type: 'Drainage Matrix', cals: '210 kcal' }, { name: 'Warm Puerh Tea', type: 'Agni Stimulation', cals: '0 kcal' } ], tags: ['Stimulation', 'Warming Spices'] };
+                }
+                else if (feeling === 'deficiency' || environment === 'cold') {
+                    config = { title: 'Vata / Qi Deficiency (वात)', description: 'Vata dominance triggering nervous friction. Requires grounding hydration and healthy fats.', color: 'text-[#A070FF]', bgBadge: 'bg-[#A070FF]', score: 72, foods: [ { name: 'Sesame & Oat Porridge', type: 'Root Nourishment', cals: '320 kcal' }, { name: 'Ashwagandha Decoction', type: 'Ojas/Vitality Build', cals: '140 kcal' } ], tags: ['Grounding', 'Dense Nutrition'] };
+                }
+                else {
+                    config = { title: 'Tridoshic Sama (त्रिदोष)', description: 'Biometrics harmonious. Equilibrium parameters securely within standard operational flow.', color: 'text-[#0381FE]', bgBadge: 'bg-[#0381FE]', score: 98, foods: [ { name: 'Five Element Veg Bowl', type: 'Base Preservation', cals: '450 kcal' }, { name: 'Electrolyte Mineral Water', type: 'Pure Hydration', cals: '0 kcal' } ], tags: ['Stable Baseline', 'Maintenance'] };
+                }
+
+                setAnalysis(config);
+                setActiveTab('plan');
+            };
+
+            const NavIcon = ({ name, id, dSvg }) => (
+                <div onClick={() => setActiveTab(id)} className={`flex flex-col items-center justify-center w-full pt-3 pb-2 cursor-pointer ${activeTab === id ? 'text-[#1A1D20]' : 'text-[#8E9299] hover:text-[#5c6168]'} transition-colors`}>
+                    <svg className={`w-6 h-6 ${activeTab===id?'scale-110 drop-shadow-md':''}`} fill={activeTab===id?'currentColor':'none'} stroke='currentColor' strokeWidth='1.5' viewBox='0 0 24 24'><path strokeLinecap='round' strokeLinejoin='round' d={dSvg}/></svg>
+                    <span className={`text-[10px] uppercase tracking-wider mt-1 ${activeTab===id?'font-bold':'font-medium'}`}>{name}</span>
+                </div>
+            );
+
+            return (
+                <div className='max-w-[480px] mx-auto min-h-screen bg-[#F0F2F5] relative shadow-2xl flex flex-col'>
+                    {/* Screens Routing */}
+                    <div className='flex-1 pb-20 overflow-y-auto px-4 pt-4 relative'>
+                        
+                        {activeTab === 'home' && (
+                            <div className='animate-fade space-y-4'>
+                                <div className='flex justify-between items-center py-2 pl-2 mb-2'>
+                                    <h1 className='text-[30px] font-bold tracking-tighter text-[#1A1D20]'>Svastha <span className='text-emerald-500 font-normal'>AI</span><sup className='text-[10px] text-gray-400 font-bold ml-1 align-top relative top-3'>स्वस्थ</sup></h1>
+                                    <div className='w-11 h-11 bg-white rounded-full border border-gray-100 flex items-center justify-center text-gray-500 shadow-sm'>
+                                       <svg className='w-6 h-6' fill='none' stroke='currentColor' strokeWidth='2' viewBox='0 0 24 24'><path strokeLinecap='round' strokeLinejoin='round' d='M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9'/></svg>
+                                    </div>
+                                </div>
+
+                                <div className='samsung-card p-6 flex justify-between items-center bg-white/60 backdrop-blur-md'>
+                                    <div>
+                                        <h3 className='text-[15px] font-bold text-[#1A1D20]'>Harmony Level</h3>
+                                        <p className='text-[11px] font-bold tracking-wider text-[#8E9299] uppercase mb-4 mt-1'>{analysis ? 'Last Data Compiled' : 'Pending First Scan'}</p>
+                                        <div className='flex items-end gap-1'>
+                                            <span className={`text-5xl font-black tracking-tighter ${analysis ? analysis.color : 'text-gray-300'}`}>{analysis ? analysis.score : '--'}</span>
+                                            <span className='text-sm font-bold text-gray-400 mb-1'>/ 100</span>
+                                        </div>
+                                    </div>
+                                    <div className='w-28 h-28 ring-container flex items-center justify-center'>
+                                        <svg viewBox='0 0 36 36' className='w-full h-full'>
+                                            <path className='text-gray-100' strokeWidth='3.5' stroke='currentColor' fill='none' d='M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831'/>
+                                            <path className={analysis ? analysis.color : 'hidden'} strokeDasharray={`${analysis ? analysis.score : 0}, 100`} strokeWidth='3.5' strokeLinecap='round' stroke='currentColor' fill='none' d='M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831'/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <button onClick={()=>setActiveTab('log')} className='w-full samsung-card p-5 text-left border-l-[6px] border-emerald-500 hover:bg-emerald-50 transition flex items-center gap-4 group'>
+                                    <div className='bg-emerald-100 p-3 rounded-full text-emerald-600 group-hover:bg-emerald-200 transition-colors'><svg className='w-6 h-6' fill='none' stroke='currentColor' strokeWidth='2' viewBox='0 0 24 24'><path strokeLinecap='round' strokeLinejoin='round' d='M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3'/></svg></div>
+                                    <div className='flex-1'><h4 className='text-lg font-bold text-slate-800'>Align System Parameters</h4><p className='text-xs font-bold text-slate-400 uppercase mt-1'>Measure active Qi flow natively</p></div>
+                                    <svg className='w-6 h-6 text-emerald-500' fill='none' stroke='currentColor' strokeWidth='2' viewBox='0 0 24 24'><path strokeLinecap='round' strokeLinejoin='round' d='M9 5l7 7-7 7'/></svg>
+                                </button>
+                                
+                                <div className='grid grid-cols-2 gap-4 mt-2'>
+                                    <div className='samsung-card p-5 h-36 flex flex-col justify-between'><p className='text-xs font-bold text-slate-400 uppercase tracking-widest'>Core Integrity</p><div className='text-3xl font-black text-slate-800'>Intact<span className='w-2 h-2 rounded-full bg-emerald-500 inline-block ml-2 animate-pulse mb-1'></span></div></div>
+                                    <div className='samsung-card p-5 h-36 flex flex-col justify-between'><p className='text-xs font-bold text-slate-400 uppercase tracking-widest'>PHI Status</p><div className='text-2xl font-black text-[#A070FF] leading-tight'>Secured Locally</div></div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'log' && (
+                            <div className='animate-fade'>
+                                <h2 className='text-3xl font-bold tracking-tighter text-[#1A1D20] mt-2 mb-8 pl-2'>Measure Edge Arrays</h2>
+                                <form onSubmit={handleMeasure} className='space-y-6'>
+                                    <div className='space-y-3'>
+                                        <label className='font-bold text-[14px] text-gray-500 ml-2'>Locational Ecosystem Tracker</label>
+                                        <div className='samsung-card bg-white relative'>
+                                            <select value={environment} onChange={e => setEnvironment(e.target.value)} className='w-full p-5 bg-transparent appearance-none text-[15px] font-bold text-slate-700 outline-none'>
+                                                <option value='' disabled>Tap to select environmental parameter...</option>
+                                                <option value='cold'>Frigid Wind (Aids Vata aggravation)</option><option value='heat'>Intense Humidity/Sun (Aids Pitta aggravation)</option><option value='wet'>Oppressive Cloud Cover (Aids Kapha stagnation)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div className='space-y-3'>
+                                        <label className='font-bold text-[14px] text-gray-500 ml-2'>Biological Feedback Logs</label>
+                                        <div className='samsung-card bg-white relative'>
+                                            <select value={feeling} onChange={e => setFeeling(e.target.value)} className='w-full p-5 bg-transparent appearance-none text-[15px] font-bold text-slate-700 outline-none'>
+                                                <option value='' disabled>Tap to select neurological & somatic array...</option>
+                                                <option value='deficiency'>Tension, dryness, and anxiety</option><option value='yang'>Acidity, hot inflammatory spikes, or irritability</option><option value='damp'>Physical heaviness, cloudy mindset, sluggish pulse</option><option value='balance'>Pristine parameters confirmed</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type='submit' className='w-full py-4 mt-8 bg-black hover:bg-slate-800 text-white rounded-xl text-base font-bold shadow-lg transition-all transform active:scale-[0.98] tracking-wider uppercase'>Execute Formulations</button>
+                                </form>
+                            </div>
+                        )}
+
+                        {activeTab === 'plan' && (
+                            <div className='animate-fade'>
+                                {!analysis ? (
+                                    <div className='mt-32 text-center text-slate-400 flex flex-col items-center justify-center'><svg className='w-20 h-20 opacity-30 mb-4' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.5' d='M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z'/></svg><h2 className='text-2xl font-black text-slate-800 tracking-tight'>Data Empty</h2><p className='mt-2 font-medium'>No metrics initialized.</p></div>
+                                ) : (
+                                    <div>
+                                        <div className='flex justify-between items-center pl-2 pt-2 mb-6'>
+                                            <h2 className='text-3xl font-bold text-[#1A1D20] tracking-tighter'>Recovery Plan</h2>
+                                            <span className={`text-[10px] font-black uppercase text-white px-3 py-1.5 rounded-md ${analysis.bgBadge}`}>Evaluated Natively</span>
+                                        </div>
+                                        <div className='samsung-card p-6 border-b border-gray-50'>
+                                            <p className='text-xs font-bold text-gray-400 uppercase tracking-widest mb-1'>Biological Baseline Detected:</p>
+                                            <h3 className={`text-2xl font-black mb-3 leading-tight ${analysis.color}`}>{analysis.title}</h3>
+                                            <p className='text-sm text-slate-600 font-medium leading-relaxed'>{analysis.description}</p>
+                                            <div className='flex flex-wrap gap-2 mt-5'>{analysis.tags.map((tag,i)=>(<span key={i} className='bg-slate-100 text-slate-500 font-bold uppercase tracking-wide text-[10px] py-1 px-3 rounded-full'>{tag}</span>))}</div>
+                                        </div>
+                                        <h3 className='font-bold text-gray-800 ml-2 mt-8 mb-4 tracking-wide'>Rx Nutritional Prescriptions</h3>
+                                        <div className='space-y-4'>
+                                            {analysis.foods.map((food, i)=>(
+                                                <div key={i} className='samsung-card p-5 flex justify-between items-center group'>
+                                                    <div className='flex items-center gap-4'>
+                                                        <div className={`w-12 h-12 bg-gray-50 flex items-center justify-center rounded-xl group-hover:scale-105 transition-transform ${analysis.color}`}><svg className='w-6 h-6' fill='none' stroke='currentColor' strokeWidth='2.5' viewBox='0 0 24 24'><path strokeLinecap='round' strokeLinejoin='round' d='M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z'/></svg></div>
+                                                        <div><h4 className='font-black text-slate-800 text-[16px] tracking-tight leading-none mb-1'>{food.name}</h4><p className='text-[12px] font-bold text-gray-400'>{food.type}</p></div>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {activeTab === 'profile' && (
+                            <div className='animate-fade space-y-6 pt-2'>
+                                <h2 className='text-3xl font-bold tracking-tighter text-[#1A1D20] mb-8 pl-2'>Secure Interface</h2>
+                                
+                                <div className='samsung-card p-6 flex flex-col items-center justify-center text-center'>
+                                    <div className='w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center shadow-inner mb-4'><svg className='w-10 h-10' fill='none' stroke='currentColor' strokeWidth='2' viewBox='0 0 24 24'><path strokeLinecap='round' strokeLinejoin='round' d='M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'/></svg></div>
+                                    <h3 className='font-black text-xl text-slate-800'>Zero-Server Isolation Mode</h3>
+                                    <p className='text-sm text-slate-500 font-medium leading-relaxed mt-2'>The logic used to parse Ayurvedic strings happens exclusively using mathematical state functions on this hardware browser window. Medical variables do not leave the physical limits of this machine via API calls.</p>
+                                </div>
+
+                                <div className='bg-red-50 p-6 rounded-2xl border border-red-100 flex flex-col items-center mt-8'>
+                                    <p className='text-red-800 font-bold mb-4 text-[13px] text-center uppercase tracking-widest'>Force Clear Edge Data Cache</p>
+                                    <button onClick={()=>{setAnalysis(null);setEnvironment('');setFeeling('');setActiveTab('home');}} className='w-full py-4 bg-red-600 hover:bg-red-700 active:scale-95 text-white transition-all text-[15px] tracking-wide uppercase font-black rounded-xl shadow-lg shadow-red-500/30'>Scrub Container Integrity</button>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Samsung Nav */}
+                    <nav className='fixed bottom-0 w-full max-w-[480px] bg-white border-t border-gray-200 z-50 flex justify-between h-[75px] shadow-[0_-5px_25px_rgba(0,0,0,0.03)] rounded-t-2xl pb-safe'>
+                        <NavIcon name="Home" id="home" dSvg="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        <NavIcon name="Measure" id="log" dSvg="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        <NavIcon name="Diets Rx" id="plan" dSvg="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9zm3.75 11.625a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
+                        <NavIcon name="Privacy" id="profile" dSvg="M9 12L11 14 15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"/>
+                    </nav>
+                </div>
+            );
+        };
+        const rootContainer = document.getElementById('root');
+        ReactDOM.createRoot(rootContainer).render(<App />);
+    </script>
+</body>
+</html>
